@@ -75,18 +75,21 @@
 
 (fido-vertical-mode)
 
-(use-package company
-  :ensure t
-  :hook (prog-mode . company-mode)
+(use-package completion-preview
+  :ensure nil
+  :demand t
+  :bind
+  ( :map completion-preview-active-mode-map
+    ("M-i" . completion-preview-insert-word)
+    ("M-n" . completion-preview-next-candidate)
+    ("M-p" . completion-preview-prev-candidate)
+    ("M-<return>" . completion-preview-insert)
+    ;; With TAB we effectively defer to the *Completions* buffer to
+    ;; show more copmletion candidates at once.
+    ("<tab>" . completion-preview-complete))
   :config
-  (setq company-minimum-prefix-length 1
-        company-idle-delay 0.1
-        company-selection-wrap-around t
-        company-tooltip-align-annotations t
-        company-frontends '(company-pseudo-tooltip-frontend ; show tooltip even for single candidate
-                            company-echo-metadata-frontend))
-  (define-key company-active-map (kbd "C-n") 'company-select-next)
-  (define-key company-active-map (kbd "C-p") 'company-select-previous))
+  (setq completion-preview-minimum-symbol-length 2)
+  (global-completion-preview-mode 1))
 
 ;; scheme
 (use-package geiser
