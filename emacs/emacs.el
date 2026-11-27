@@ -151,6 +151,34 @@
   :ensure t
   :custom (markdown-command "pandoc -f gfm -t html5 --standalone"))
 
+;; just make treesitter do what is obviously correct
+(use-package treesit
+  :ensure nil
+  :custom
+  (treesit-enabled-modes '(js-ts-mode
+			   json-ts-mode css-ts-mode
+			   mhtml-ts-mode
+			   yaml-ts-mode
+			   dockerfile-ts-mode
+			   python-ts-mode
+			   c-ts-mode c++-ts-mode))
+  (treesit-auto-install-grammar 'always)
+  (treesit-font-lock-level 4)
+  :config
+  ;; hook up js treesitter to the specialized javascript files
+  (add-to-list 'auto-mode-alist '("\\.[cm]js\\'" . js-ts-mode)))
+
+(use-package eglot
+  :ensure nil
+  :custom (eglot-autoshutdown t)
+  :hook ((js-ts-mode
+	  json-ts-mode css-ts-mode mhtml-ts-mode
+	  yaml-ts-mode dockerfile-ts-mode
+	  python-ts-mode
+	  terraform-mode
+	  c-ts-mode c++-ts-mode)
+	 . eglot-ensure))
+
 ;; Always follow symlinks.
 ;; It's not dangerous to follow version controlled
 ;; symlinks by default now since git doesn't rely
