@@ -179,11 +179,15 @@
 	  c-ts-mode c++-ts-mode)
 	 . eglot-ensure))
 
-;; Always follow symlinks.
-;; It's not dangerous to follow version controlled
-;; symlinks by default now since git doesn't rely
-;; on lockfiles like ancient VC systems did.
-(setq vc-follow-symlinks t)
+;; godot
+(use-package gdscript-mode
+  :ensure t)
+
+  ;; Always follow symlinks.
+  ;; It's not dangerous to follow version controlled
+  ;; symlinks by default now since git doesn't rely
+  ;; on lockfiles like ancient VC systems did.
+  (setq vc-follow-symlinks t)
 
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
