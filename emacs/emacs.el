@@ -142,7 +142,14 @@
   (add-hook 'scheme-mode-hook           'enable-paredit-mode)
   (add-hook 'clojure-mode-hook               'enable-paredit-mode))
 
-;; web stuff (js, ts, esx, tsx, etc.)
+;; org mode stuff
+(use-package htmlize
+  :ensure t)
+
+;; markdown stuff
+(use-package markdown-mode
+  :ensure t
+  :custom (markdown-command "pandoc -f gfm -t html5 --standalone"))
 
 ;; Always follow symlinks.
 ;; It's not dangerous to follow version controlled
