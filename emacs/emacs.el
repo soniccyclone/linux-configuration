@@ -20,6 +20,7 @@
 ;;; C-x + is balance windows.
 ;;; So pressing C-x 3 twice followed by that will setup my windows how I want.
 ;;; Don't need projectile cause C-x p f is built in project-find-file.
+;;; And find in project in C-x p g <search regex>.
 
 ;;; Code:
 
