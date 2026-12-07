@@ -156,7 +156,8 @@
 (use-package treesit
   :ensure nil
   :custom
-  (treesit-enabled-modes '(js-ts-mode
+  (treesit-enabled-modes '(typescript-ts-mode
+			   tsx-ts-mode js-ts-mode
 			   json-ts-mode css-ts-mode
 			   mhtml-ts-mode
 			   yaml-ts-mode
@@ -172,13 +173,46 @@
 (use-package eglot
   :ensure nil
   :custom (eglot-autoshutdown t)
-  :hook ((js-ts-mode
+  :hook ((typescript-ts-mode tsx-ts-mode js-ts-mode
 	  json-ts-mode css-ts-mode mhtml-ts-mode
 	  yaml-ts-mode dockerfile-ts-mode
 	  python-ts-mode
 	  terraform-mode
 	  c-ts-mode c++-ts-mode)
-	 . eglot-ensure))
+	 . eglot-ensure)
+  :config
+  ;; TS7 fixes but maybe I should just downgrade to TS6...
+  (add-to-list 'eglot-server-programs
+	       '((typescript-ts-mode tsx-ts-mode js-ts-mode)
+		 . ("tsc" "--lsp" "--stdio")))
+  (cl-defmethod eglot-register-capability
+    (_server (_method (eql workspace/didChangeConfiguration)) _id &rest _)
+    "TypeScript 7 registers this dynamically; eglot already sends it on connect."
+    nil))
+
+(use-package envrc
+  :ensure t
+  :config (envrc-global-mode +1))
+
+(use-package feature-mode
+  :ensure t)
+
+(use-package flymake-kondor
+  :ensure t
+  :hook ((clojure-mode . flymake-kondor-setup)
+         (clojure-mode . flymake-mode)))
+
+(use-package apheleia
+  :ensure t
+  :custom
+  (apheleia-formatters-respect-indent-level nil))
+
+(use-package restclient
+  :ensure t
+  :mode ("\\.http\\'" . restclient-mode))
+
+(use-package bruno
+  :vc (:url "https://git.sr.ht/~nathanb/bruno-mode" :branch "main"))
 
 ;; godot
 (use-package gdscript-mode
