@@ -233,6 +233,8 @@
  '(display-fill-column-indicator-column 80)
  '(native-comp-async-report-warnings-errors 'silent)
  '(package-selected-packages '(cider clojure-mode))
+ '(package-vc-selected-packages
+   '((bruno :url "https://git.sr.ht/~nathanb/bruno-mode" :branch "main")))
  '(warning-supress-log-types '((comp) (bytecomp))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
